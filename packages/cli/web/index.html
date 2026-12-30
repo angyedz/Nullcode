@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Nullcode</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/">Nullcode</a>
+      <span class="host" id="host"></span>
+      <button id="sign-out" hidden>Sign out</button>
+    </header>
+    <main id="login">
+      <form class="login-card" id="login-form">
+        <h1>Connect to Nullcode</h1>
+        <label for="password">Server password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" />
+        <button class="primary" id="sign-in" type="submit">Connect</button>
+        <p id="login-error" role="alert" hidden></p>
+      </form>
+    </main>
+    <main id="workspace" hidden>
+      <aside class="sidebar" id="sidebar" aria-label="Projects and sessions">
+        <section>
+          <div class="section-heading">
+            <h2>Projects</h2>
+            <button id="refresh" type="button">Refresh</button>
+          </div>
+          <ul id="projects" class="entries"></ul>
+          <form id="open-folder">
+            <label for="directory">Open a folder on the host</label>
+            <div class="field-row">
+              <input id="directory" placeholder="Absolute path" required autocomplete="off" />
+              <button type="submit">Open</button>
+            </div>
+          </form>
+        </section>
+        <section>
+          <div class="section-heading">
+            <h2>Sessions</h2>
+            <button class="primary" id="new-session" type="button">New session</button>
+          </div>
+          <ul id="sessions" class="entries"></ul>
+          <button id="more-sessions" type="button" hidden>Show more</button>
+          <p id="sidebar-error" role="alert" hidden></p>
+        </section>
+      </aside>
+      <section class="console" aria-label="Nullcode terminal">
+        <header class="console-bar">
+          <button id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false">
+            Projects &amp; sessions
+          </button>
+          <div class="console-location">
+            <h1 id="console-title">Terminal</h1>
+            <span id="console-directory"></span>
+          </div>
+          <button id="reopen" type="button" hidden>Reopen terminal</button>
+        </header>
+        <div class="terminal-area">
+          <div id="terminal"></div>
+          <p id="terminal-status" role="status">Choose a project or session to open Nullcode.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
